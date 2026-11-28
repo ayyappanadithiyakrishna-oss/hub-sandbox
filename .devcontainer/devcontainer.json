@@ -1,0 +1,15 @@
+{
+  // Hub sandbox (prompt 2.2). Copy this folder into the public sandbox repo (SANDBOX_REPO) and pin the commit
+  // (SANDBOX_REF). No secrets, keys or tokens here (RUNNER_RULES 10): the runner gets its credential at start.
+  "name": "hub-sandbox",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "features": { "ghcr.io/devcontainers/features/sshd:1": {} },
+  "hostRequirements": { "cpus": 2 },
+  // The runner's Linux sandbox (bubblewrap) needs user namespaces; Codespaces blocks them unless privileged
+  // (probe 2026-11-27: "No permissions to create new namespace" without it; bwrap rc=0 and R-01 tests pass with it).
+  "privileged": true,
+  // Public Hub address only (not a secret). Change it if the Hub moves.
+  "containerEnv": { "HUB_ORIGIN": "https://hub.hub-hub.workers.dev" },
+  "postCreateCommand": "bash .devcontainer/install.sh",
+  "postStartCommand": "bash .devcontainer/start-runner.sh"
+}

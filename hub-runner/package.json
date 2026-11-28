@@ -1,0 +1,11 @@
+{
+  "name": "hub-runner",
+  "version": "0.2.2",
+  "type": "module",
+  "bin": {
+    "hub-runner": "dist/hub-runner.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
